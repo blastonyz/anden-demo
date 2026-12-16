@@ -1,0 +1,28 @@
+{
+ "errors": [
+  "D:Failed to load resource: the server responded with a status of 404 (Not Found)",
+  "D2:Failed to load resource: the server responded with a status of 404 (Not Found)",
+  "M:Failed to load resource: the server responded with a status of 404 (Not Found)"
+ ],
+ "steps": [
+  "D-01-calle:Calle",
+  "D-02-hall:Ingreso",
+  "D-03-escalera:Escalera",
+  "D-04-recepcion:Recepción",
+  "D-05-pasillo:Pasillo",
+  "D-06-depto:Departamento",
+  "D-07-dormitorio:Departamento",
+  "D-08-bano:Departamento",
+  "D-09-menu:Departamento",
+  "D-10-terraza:Terraza",
+  "D-11-terraza-dia:ERR Locator.click: Error: strict mode violation: get_by_role(\"button\", name=\"Día\") resolved to 2 elements:\n    1) <button ar",
+  "D-12-lead:Terraza",
+  "D2-01-calle:Calle",
+  "D2-02-clip:Terraza",
+  "D2-03-fin:Terraza",
+  "M-01-calle:Calle",
+  "M-02-hall:Ingreso",
+  "M-03-escalera:Escalera",
+  "M-04-menu:Escalera"
+ ]
+}

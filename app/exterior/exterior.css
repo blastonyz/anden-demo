@@ -1,0 +1,14 @@
+.exterior > img, .exterior > video {
+  position:absolute; inset:0; width:100%; height:100%; object-fit:cover;
+}
+.exterior::after {
+  content:""; position:absolute; inset:0; pointer-events:none;
+  background:linear-gradient(#120e0a52,transparent 23%,transparent 76%,#120e0a80);
+}
+.exterior ~ .bottom small {font-size:10px; letter-spacing:.14em; text-shadow:0 1px 4px black}
+@media (max-aspect-ratio: 1/1) {
+  .exterior > img, .exterior > video {object-position: 52% center}
+  .exterior .hotspot {top:68%!important; left:50%!important}
+  .exterior ~ .bottom {align-items:center}
+}
+

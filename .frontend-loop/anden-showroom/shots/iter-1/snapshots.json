@@ -1,0 +1,61 @@
+{
+  "fecha": "2026-12-15T21:45:22",
+  "urls": {
+    "local": "http://localhost:3100",
+    "target": null
+  },
+  "pcts": [
+    0.0
+  ],
+  "navegador": "headless",
+  "viewports": {
+    "desktop": {
+      "sitios": {
+        "local": {
+          "url": "http://localhost:3100",
+          "avisos": [],
+          "alto": 900,
+          "viewport_alto": 900,
+          "canvas": 0,
+          "videos": 0
+        }
+      },
+      "puntos": [
+        {
+          "pct": 0.0,
+          "forzado": {
+            "local": false
+          },
+          "duracion_s": 1.45
+        }
+      ],
+      "omitidos": [],
+      "plancha": true
+    },
+    "mobile": {
+      "sitios": {
+        "local": {
+          "url": "http://localhost:3100",
+          "avisos": [],
+          "alto": 844,
+          "viewport_alto": 844,
+          "canvas": 0,
+          "videos": 0
+        }
+      },
+      "puntos": [
+        {
+          "pct": 0.0,
+          "forzado": {
+            "local": false
+          },
+          "duracion_s": 1.21
+        }
+      ],
+      "omitidos": [],
+      "plancha": true
+    }
+  },
+  "errores_pagina": [],
+  "duracion_total_s": 17.5
+}

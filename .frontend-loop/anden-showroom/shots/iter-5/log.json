@@ -1,0 +1,26 @@
+{
+ "errors": [],
+ "steps": [
+  "D-01-calle:Calle",
+  "D-02-cafe:Café Andén",
+  "D-03-hall:Ingreso",
+  "D-04-escalera:Escalera",
+  "D-05-vuelta-hall:Ingreso",
+  "D-05b-cafe:Café Andén",
+  "D-05c-pasillo:Pasillo",
+  "D-06-depto:Departamento",
+  "D-07-dormitorio:Departamento",
+  "D-08-bano:Departamento",
+  "D-09-menu:Departamento",
+  "D-10-terraza:Terraza",
+  "D-11-terraza-dia:Terraza",
+  "D-12-lead:Terraza",
+  "D2-01-calle:Calle",
+  "D2-02-clip:Terraza",
+  "D2-03-fin:Terraza",
+  "M-01-calle:Calle",
+  "M-02-cafe:Café Andén",
+  "M-03-hall:Ingreso",
+  "M-04-menu:Ingreso"
+ ]
+}
