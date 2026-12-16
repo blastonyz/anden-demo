@@ -255,3 +255,18 @@ main[data-scene="pie"] .floor-arrow[data-to="hall"] { translate: -50px -50px; }
   .units .ucard > img { max-height: 24dvh; }
   .units .close-unit { display: grid; position: sticky; align-self: end; top: 0; margin-bottom: -54px; z-index: 2; font-size: 26px; }
 }
+
+/* Ascenso y regreso en vertical. Mantener el ancho y mostrar más fachada. */
+@media (max-width: 640px) and (orientation: portrait) {
+  .clip > video[src^="/exterior/continuo/"],
+  .stage.exterior > video[src^="/exterior/continuo/"] {
+    position: absolute;
+    inset: 0;
+    margin: auto;
+    height: 80%;
+    object-fit: cover;
+    object-position: center;
+  }
+  .stage.exterior:has(> video) > img { visibility: hidden; }
+  .stage.exterior:has(> video) { background: #000; }
+}
