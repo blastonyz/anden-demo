@@ -2,7 +2,7 @@
 
 import Vista360 from "./Vista360";
 
-import { useMemo, useState } from "react";
+import { useLayoutEffect, useMemo, useRef, useState } from "react";
 
 /**
  * Selector de unidades sobre la vista de planta (render de Blender, esquemático hasta tener el plano real).
@@ -50,6 +50,15 @@ const PHOTOS: Record<Kind, { src: string; alt: string }[]> = {
 const label = { simple: "Unidad simple · barra de madera", big: "Unidad grande · estilo hotel · apta Airbnb" } as const;
 
 export default function UnitPlan({ onClose, onLead, bgPhoto }: { onClose: () => void; onLead: (unit: string) => void; bgPhoto?: string }) {
+  const viewport = useRef<HTMLDivElement>(null);
+  useLayoutEffect(() => {
+    const el = viewport.current!;
+    const center = () => { el.scrollLeft = (el.scrollWidth - el.clientWidth) / 2; };
+    const observer = new ResizeObserver(center);
+    observer.observe(el);
+    center();
+    return () => observer.disconnect();
+  }, []);
   const [floor, setFloor] = useState(3);
   const [sel, setSel] = useState<number | null>(null);
   const [photo, setPhoto] = useState(0);
@@ -67,14 +76,15 @@ export default function UnitPlan({ onClose, onLead, bgPhoto }: { onClose: () => 
         <h2>Unidades</h2>
         <div className="floors" role="tablist" aria-label="Piso">
           {FLOORS.map((f) => (
-            <button key={f} role="tab" aria-selected={f === floor} onClick={() => { setFloor(f); setSel(null); }}>
-              Piso {f}
+            <button key={f} aria-label={`Piso ${f}`} role="tab" aria-selected={f === floor} onClick={() => { setFloor(f); setSel(null); }}>
+              <span>Piso </span>{f}
             </button>
           ))}
         </div>
-        <button className="pill" onClick={onClose}>Volver al recorrido</button>
+        <button className="pill" onClick={onClose} aria-label="Volver al recorrido">Volver<span>&nbsp;al recorrido</span></button>
+        <p className="legend mobile-key"><i className="libre" /> Libre <i className="reservada" /> Reservada <i className="ocupada" /> Ocupada</p>
       </header>
-      <div className="body">
+      <div className="body" ref={viewport}>
         <div className={bgPhoto ? "plan photo" : "plan"}>
           <img src={bgPhoto ?? "/img/plan-tipo.png"} alt={`Planta del piso ${floor}`} />
           {units.map((u, i) => (
@@ -94,9 +104,10 @@ export default function UnitPlan({ onClose, onLead, bgPhoto }: { onClose: () => 
           ))}
           <p className="legend"><i className="libre" /> Libre <i className="reservada" /> Reservada <i className="ocupada" /> Ocupada</p>
         </div>
-        <aside className="ucard">
+        <aside className={cur ? "ucard selected" : "ucard"}>
           {cur ? (
             <>
+              <button className="btn close-unit" aria-label="Cerrar ficha" onClick={() => setSel(null)}>×</button>
               <img src={PHOTOS[cur.kind][photo].src} alt={PHOTOS[cur.kind][photo].alt} />
               <div className="thumbs">
                 {PHOTOS[cur.kind].map((p, i) => (

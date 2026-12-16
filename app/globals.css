@@ -215,3 +215,43 @@ main[data-scene="pie"] .floor-arrow .pad { width: clamp(58px, min(7vw, 11dvh), 9
 main[data-scene="pie"] .floor-arrow[data-to="escalera"] { translate: 0 25px; }
 main[data-scene="pie"] .floor-arrow[data-to="cafe"] { translate: -20px 0; }
 main[data-scene="pie"] .floor-arrow[data-to="hall"] { translate: -50px -50px; }
+
+.units .mobile-key, .units .close-unit { display: none; }
+@media (max-width: 860px), (max-height: 500px) and (pointer: coarse) {
+  .units, .units.photo { flex-direction: column-reverse; height: 100dvh; }
+  .units header, .units.photo header {
+    position: static; flex: none; display: grid; grid-template-columns: 1fr auto;
+    padding: 9px 10px calc(9px + env(safe-area-inset-bottom)); gap: 8px;
+    border: none; background: #151311;
+  }
+  .units header h2, .units header button span, .units .plan .legend { display: none; }
+  .units .floors { flex-wrap: nowrap; justify-content: space-between; gap: 4px; }
+  .units .floors button { padding: 0; flex: 1; height: 42px; font-size: 15px; }
+  .units header .pill { padding: 0 14px; font-size: 14px; height: 42px; gap: 0; }
+  .units .legend.mobile-key {
+    display: flex; position: static; grid-column: 1/-1; justify-content: center;
+    margin: 0; padding: 0; transform: none; gap: 6px; background: none;
+  }
+  .units .mobile-key i:not(:first-child) { margin-left: 10px; }
+  .units .body, .units.photo .body {
+    position: static; display: flex; flex: 1; min-height: 0; padding: 0; gap: 0;
+    overflow: auto hidden; scrollbar-width: none; overscroll-behavior-x: contain;
+  }
+  .units .plan, .units.photo .plan {
+    position: relative; inset: auto; transform: none; height: 100%; width: auto;
+    max-width: none; flex: none; margin: auto; border-radius: 0;
+  }
+  .units.photo .plan { aspect-ratio: 16 / 9; }
+  .units.photo .unit.dot { padding: 9px 10px; }
+  .units.photo .unit.dot:nth-of-type(-n+5) { left: 41% !important; }
+  .units.photo .unit.dot:nth-of-type(n+6) { left: 59% !important; }
+  .units .ucard, .units.photo .ucard { display: none; }
+  .units .ucard.selected, .units.photo .ucard.selected {
+    display: flex; position: fixed; z-index: 4; inset: auto 0 0; width: min(100%,480px);
+    margin: auto; max-height: 80dvh; padding-bottom: calc(14px + env(safe-area-inset-bottom));
+    border-radius: 20px 20px 0 0; background: #1c1916; box-shadow: 0 0 0 100vmax #0006;
+  }
+  .units .ucard > * { flex-shrink: 0; }
+  .units .ucard > img { max-height: 24dvh; }
+  .units .close-unit { display: grid; position: sticky; align-self: end; top: 0; margin-bottom: -54px; z-index: 2; font-size: 26px; }
+}
